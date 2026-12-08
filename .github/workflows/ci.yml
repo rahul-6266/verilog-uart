@@ -1,0 +1,22 @@
+name: Verilog Simulation CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Compile and simulate
+        run: |
+          iverilog -g2012 -Wall -o sim.vvp rtl/uart_tx.v rtl/uart_rx.v tb/tb_uart.v
+          vvp sim.vvp
